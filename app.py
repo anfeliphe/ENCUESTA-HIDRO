@@ -217,7 +217,7 @@ FIELDS = "id_predio_demo id_usuario fecha_censo plano zona barrio manzana munici
 
 @app.get("/api/visitas/{uid}/hidro.csv", dependencies=[Depends(access("revision"))])
 def export_hidro(uid: UUID):
-    row = fetch_visit(uid, visits.c.predio, visits.c.respuestas)
+    row = fetch_visit(uid, visits.c.predio, visits.c.respuestas, visits.c.fachada)
     r = row.respuestas
     missing = [name for name in ("agua","medidor","tanque","cajilla") if r[name] == "Sin información"]
     if missing:
@@ -227,7 +227,8 @@ def export_hidro(uid: UUID):
         numero_habitantes=r["habitantes"], tiene_agua=r["agua"], horas_servicio=r["horas"], tanque_reserva=r["tanque"],
         disponibilidad_cajilla=r["cajilla"], tiene_medidor=r["medidor"], lat=r["lat"], lng=r["lng"], dato_simulado="No")
     out = io.StringIO(newline="")
-    writer = csv.DictWriter(out, fieldnames=FIELDS, delimiter=";", quoting=csv.QUOTE_ALL)
+    census["foto_fachada_jpeg"] = base64.b64encode(row.fachada).decode("ascii")
+    writer = csv.DictWriter(out, fieldnames=[*FIELDS, "foto_fachada_jpeg"], delimiter=";", quoting=csv.QUOTE_ALL)
     writer.writeheader()
     writer.writerow(census)
     return Response(out.getvalue().encode("utf-8-sig"), media_type="text/csv",
