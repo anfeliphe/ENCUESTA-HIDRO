@@ -1,0 +1,36 @@
+<!doctype html><html lang="es-CO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#103052"><title>Encuesta de campo · HIDRO</title><link rel="stylesheet" href="/static/estilo.css"><script src="/static/campo.js" defer></script></head><body>
+<header><div class="bar"><strong class="brand"><span class="drop" aria-hidden="true"></span>HIDRO</strong><span class="bar-label">Encuesta de campo</span></div></header>
+<main><div class="intro"><h1>Visita al predio</h1><p>Completa el registro frente a la fachada del inmueble.</p></div>
+<ol class="steps" aria-label="Progreso"><li aria-current="step">Predio</li><li>Fachada</li><li>Agua y envío</li></ol>
+<form id="form"><section class="panel stage"><h2 tabindex="-1">Identificación del predio</h2>
+<div class="grid"><label>Código del predio <small>Opcional</small><input name="predio" maxlength="100" placeholder="Código existente en HIDRO"><span class="hint">Si lo dejas vacío, se asignará uno al guardar.</span></label>
+<label>Código del encuestador o brigada<input name="brigada" maxlength="150" required placeholder="Ej. Brigada 04"></label>
+<label>Municipio<input name="municipio" required maxlength="150" placeholder="Ej. Bogotá D. C."></label>
+<label>Barrio o sector<input name="barrio" required maxlength="150"></label>
+<label class="full">Dirección o referencia de acceso<input name="direccion" required maxlength="150" placeholder="Ej. Calle 45 # 18-32, entrada principal"></label>
+<label>Uso del predio<select name="uso" required><option value="">Selecciona el uso</option><option>Residencial</option><option>Comercial</option><option>Mixto</option><option>Industrial</option><option>Oficial</option><option>Multiusuario</option><option>Multiuso</option></select></label>
+<label>Actividad observada <small>Opcional</small><input name="actividad" maxlength="200" placeholder="Ej. Tienda, lavadero o colegio"></label></div>
+<h3>Ubicación frente a la fachada</h3><div class="capture"><button id="locate" type="button" class="secondary">Capturar ubicación</button><p id="gps" role="status">Se requiere una lectura del celular con un margen de 20 m o menos.</p></div>
+<div class="actions"><button type="button" data-next>Continuar a fachada →</button></div></section>
+<section class="panel stage" hidden><h2 tabindex="-1">Características de la fachada</h2>
+<div class="grid"><label>Pisos visibles<input name="pisos" type="number" inputmode="numeric" min="1" max="200" step="1" required></label>
+<label>Material o acabado predominante<select name="material" required><option value="">Selecciona el material</option><option>Ladrillo a la vista</option><option>Pañete o estuco</option><option>Concreto</option><option>Enchape</option><option>Vidrio</option><option>Metal</option><option>Madera</option><option>Mixto</option><option>Otro</option></select></label>
+<label>Estado visible<select name="estado" required><option value="">Selecciona el estado</option><option>Bueno</option><option>Regular</option><option>Malo</option><option>En construcción</option></select></label>
+<label class="full">¿Cómo se reconoce esta fachada?<textarea name="descripcion" required maxlength="500" rows="2" placeholder="Color, número de accesos, portón o rasgos distintivos."></textarea></label></div>
+<h3>Foto de la fachada</h3><p class="hint">Encuadra el frente del predio y evita incluir rostros o placas de vehículos.</p><div class="camera-actions"><button type="button" id="snap" class="secondary">Tomar foto</button><button type="button" id="choose" class="light">Elegir de galería</button></div>
+<input type="file" accept="image/*" capture="environment" id="camera" hidden><input type="file" accept="image/*" id="gallery" hidden>
+<p role="status" id="photo-status">Falta agregar la foto.</p><img id="preview" class="photo" alt="Vista previa de la fachada seleccionada" hidden>
+<div class="actions"><button class="light" type="button" data-back>Volver</button><button type="button" data-next>Continuar a agua →</button></div></section>
+<section class="panel stage" hidden><h2 tabindex="-1">Servicio de agua</h2><div class="grid">
+<label>¿Recibe agua de la red?<select required name="agua" data-answer></select></label>
+<label id="hours" hidden>Horas de servicio al día <small>Opcional</small><input name="horas" type="number" min="0" max="24" step="0.1"></label>
+<label>¿Tiene medidor?<select required name="medidor" data-answer></select></label>
+<label>¿Tiene tanque de reserva?<select required name="tanque" data-answer></select></label>
+<label>¿Tiene cajilla disponible?<select required name="cajilla" data-answer></select></label>
+<label>Personas que habitan el predio <small>Opcional</small><input name="habitantes" type="number" inputmode="numeric" min="0" max="200" step="1"></label>
+<label class="full">Observaciones de la visita <small>Opcional</small><textarea name="observaciones" maxlength="800" rows="2" placeholder="Ej. Fuga visible junto al medidor."></textarea></label></div>
+<h3>Enviar la visita</h3><p class="summary" id="summary"></p><label>Clave de campo<input id="key" type="password" autocomplete="off" required placeholder="Clave de tu equipo"></label>
+<div class="actions"><button class="light" type="button" data-back>Volver</button><button id="submit" type="submit">Guardar visita</button></div></section>
+<p role="alert" id="message" class="error" hidden></p></form>
+<section id="done" class="panel" hidden><h2 tabindex="-1">Visita guardada</h2><p>La ubicación, la foto y las respuestas quedaron asociadas al predio.</p><dl id="receipt"></dl><button id="restart">Registrar otra visita</button></section>
+</main><footer>HIDRO · Registro de campo</footer></body></html>

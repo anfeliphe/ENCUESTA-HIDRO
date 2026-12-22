@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: hidro-encuesta-campo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /salud
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: CLAVE_CAMPO
+        sync: false
+      - key: CLAVE_REVISION
+        sync: false
