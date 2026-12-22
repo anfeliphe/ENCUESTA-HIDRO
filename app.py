@@ -201,6 +201,13 @@ def fetch_visit(uid, *cols):
         raise HTTPException(404, "No se encontró la visita.")
     return row
 
+@app.delete("/api/visitas/{uid}", status_code=204, dependencies=[Depends(access("revision"))])
+def delete_visit(uid: UUID):
+    with engine.begin() as conn:
+        conn.execute(visits.delete().where(visits.c.visita == str(uid)))
+    return Response(status_code=204)
+
+
 @app.get("/api/visitas/{uid}/foto", dependencies=[Depends(access("revision"))])
 def photograph(uid: UUID):
     row = fetch_visit(uid, visits.c.fachada)

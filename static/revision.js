@@ -8,8 +8,8 @@ function node(tag, text, kind) {
   if(kind) el.className = kind;
   return el;
 }
-async function request(path) {
-  const res = await fetch(path,{headers:{Authorization:"Bearer "+token}});
+async function request(path, method = "GET") {
+  const res = await fetch(path,{method,headers:{Authorization:"Bearer "+token}});
   if(!res.ok) throw Error((await res.json().catch(()=>({}))).detail || "No se pudo completar la consulta.");
   return res;
 }
@@ -46,6 +46,32 @@ function card(v) {
     };
     actions.append(btn);
   }
+  const remove = node("button", "Eliminar visita", "delete-visit");
+  remove.type = "button";
+  remove.onclick = async () => {
+    const date = new Date(v.recibida).toLocaleString("es-CO");
+    const prompt = [
+      "¿Eliminar definitivamente esta visita y su foto?",
+      v.predio + " · " + v.respuestas.direccion,
+      date + " · Brigada " + v.respuestas.brigada,
+      "Visita " + v.visita
+    ].join("\n");
+    if (!window.confirm(prompt)) return;
+    remove.disabled = true;
+    status.textContent = "Eliminando visita…";
+    try {
+      await request("/api/visitas/" + v.visita, "DELETE");
+      if (!box.isConnected) return;
+      if (img.src) URL.revokeObjectURL(img.src);
+      box.remove();
+      const count = $("#list").children.length;
+      $("#status").textContent = "Visita eliminada. Visitas mostradas: " + count;
+    } catch (error) {
+      status.textContent = error.message;
+      remove.disabled = false;
+    }
+  };
+  actions.append(remove);
   box.append(title,dl,actions,status,img); return box;
 }
 async function list(append) {
